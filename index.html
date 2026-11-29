@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Шилай — 3D-печать, скан, ЧПУ и лазер в Гродно</title>
+  <meta name="description" content="Мастерская Николая Шилая в Гродно. 3D-сканирование и печать, фрезеровка ЧПУ, лазерная резка и гравировка. ИП, УНП 591979908.">
+  <meta name="theme-color" content="#e4dccb">
+  <meta property="og:title" content="Шилай — мастерская в Гродно">
+  <meta property="og:description" content="Скан, 3D-печать, фрезер ЧПУ, лазер и гравировка. Одна мастерская, от образца до кромки.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_BY">
+  <meta property="og:url" content="https://fooooxmr.github.io/shilai/">
+  <link rel="canonical" href="https://fooooxmr.github.io/shilai/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "Мастерская Шилай",
+    "founder": {"@type": "Person", "name": "Шилай Николай Юрьевич"},
+    "taxID": "591979908",
+    "address": {"@type": "PostalAddress", "addressLocality": "Гродно", "addressCountry": "BY"},
+    "areaServed": "Гродно",
+    "description": "3D-сканирование, 3D-печать, фрезеровка ЧПУ, лазерная резка и гравировка.",
+    "knowsAbout": ["3D-печать", "3D-сканирование", "фрезеровка ЧПУ", "лазерная резка", "гравировка"]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#stanok">К операциям</a>
+  <div class="bed">
+    <div class="sheet" id="top">
+      <div class="ply" aria-hidden="true"></div>
+      <svg class="chamfer" viewBox="0 0 140 140" aria-hidden="true">
+        <polygon points="0,0 140,0 140,140" fill="#100e0c"/>
+        <line x1="0" y1="0" x2="140" y2="140" stroke="#e23b12" stroke-width="1.6"/>
+        <text x="78" y="40" fill="#efe6d4" font-size="11" letter-spacing="1.6" transform="rotate(45 78 40)" font-family="IBM Plex Mono, monospace">РЕЗ 45°</text>
+      </svg>
+
+      <header class="nav">
+        <a class="brand" href="#top">Шилай</a>
+        <nav class="nav-links" aria-label="Разделы">
+          <a href="#stanok">Станок</a>
+          <a href="#veschi">Вещи</a>
+          <a href="#material">Материал</a>
+          <a href="#hod">Ход</a>
+          <a href="#rekvizity">Реквизиты</a>
+          <a href="#zayavka">Заявка</a>
+        </nav>
+        <div class="reach" id="reach">Гродно</div>
+      </header>
+
+      <main>
+        <section class="hero" aria-labelledby="title">
+          <p class="idx"><span>01</span> Лист</p>
+          <h1 id="title">Шилай</h1>
+          <div class="baseline" aria-hidden="true"><i></i></div>
+          <div class="hero-grid">
+            <div class="deck">
+              <p>Николай Шилай делает деталь, которой нет на полке. Сканирует образец, печатает пластиком, фрезерует на ЧПУ, режет и гравирует лазером. Гродно, одна мастерская.</p>
+              <p class="deck-sub">Приносите файл, фото с линейкой или то, что сломалось.</p>
+              <a class="text-link" href="#zayavka">Собрать заявку</a>
+            </div>
+            <dl class="stamp" aria-label="Штамп чертежа">
+              <div><dt>Мастерская</dt><dd>Гродно</dd></div>
+              <div><dt>УНП</dt><dd>591979908</dd></div>
+              <div><dt>Реестр</dt><dd>18.11.2025</dd></div>
+              <div><dt>Район</dt><dd>Октябрьский</dd></div>
+              <div><dt>Время</dt><dd id="local-time">—:—</dd></div>
+            </dl>
+          </div>
+          <div class="ops">
+            <a href="#stanok" data-jump="scan"><b>01</b><span>Скан</span><small>образец</small></a>
+            <a href="#stanok" data-jump="print"><b>02</b><span>Печать</span><small>пластик</small></a>
+            <a href="#stanok" data-jump="mill"><b>03</b><span>Фрезер</span><small>стружка</small></a>
+            <a href="#stanok" data-jump="laser"><b>04</b><span>Лазер</span><small>рез и гравюра</small></a>
+          </div>
+        </section>
+
+        <section class="stanok bleed" id="stanok" aria-labelledby="stanok-title">
+          <p class="idx light"><span>02</span> Станок</p>
+          <h2 id="stanok-title">Один контур, четыре способа снять или нарастить материал.</h2>
+          <p class="lede">Буква мастера на четырёх станках. Точками, слоями, стружкой и резом — одна и та же форма.</p>
+          <div class="stanok-grid">
+            <figure class="stage">
+              <svg id="stage" viewBox="0 0 360 240" role="img" aria-labelledby="stage-title">
+                <title id="stage-title">Контур Ш</title>
+                <rect width="360" height="240" fill="#100e0c"></rect>
+                <g id="stage-draw"></g>
+              </svg>
+              <figcaption id="stage-caption">T01 · скан · облако точек</figcaption>
+            </figure>
+            <div class="jobs" role="tablist" aria-label="Операции">
+              <button type="button" role="tab" id="tab-scan" aria-selected="true" aria-controls="stage" data-op="scan">
+                <span class="num">01</span>
+                <span class="job-copy">
+                  <strong>Скан</strong>
+                  <em>Образец есть, чертежа нет. Снимаю форму, чтобы сделать замену, а не угадывать штангенциркулем.</em>
+                  <small>вход — деталь или фото · выход — модель</small>
+                </span>
+              </button>
+              <button type="button" role="tab" id="tab-print" aria-selected="false" aria-controls="stage" data-op="print">
+                <span class="num">02</span>
+                <span class="job-copy">
+                  <strong>Печать</strong>
+                  <em>Пластик слоями. Клипса, корпус, шестерня, прототип, фигурка. Жёсткий, гибкий или уличный — под задачу, не «какой стоял на катушке».</em>
+                  <small>вход — STL, STEP или эскиз · выход — деталь</small>
+                </span>
+              </button>
+              <button type="button" role="tab" id="tab-mill" aria-selected="false" aria-controls="stage" data-op="mill">
+                <span class="num">03</span>
+                <span class="job-copy">
+                  <strong>Фрезер</strong>
+                  <em>ЧПУ снимает стружку там, где слой пластика не держит кромку. Фанера, дерево, пластик: паз, фаска, рельеф, плоский раскрой.</em>
+                  <small>вход — DXF, STEP или образец · выход — кромка</small>
+                </span>
+              </button>
+              <button type="button" role="tab" id="tab-laser" aria-selected="false" aria-controls="stage" data-op="laser">
+                <span class="num">04</span>
+                <span class="job-copy">
+                  <strong>Лазер</strong>
+                  <em>Тонкий рез и гравировка. Табличка, шильда, трафарет, имя на вещи. Линия тоньше фрезы.</em>
+                  <small>вход — вектор или надпись · выход — рез</small>
+                </span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section class="veschi" id="veschi" aria-labelledby="veschi-title">
+          <p class="idx"><span>03</span> Вещи</p>
+          <h2 id="veschi-title">Три повода, с которыми сюда приходят.</h2>
+          <div class="cases">
+            <article>
+              <h3>Замена</h3>
+              <p>Сломалось крепление, клипса, крышка, шестерня. Приносите остаток. Сначала обмер или скан, потом печать или фреза, чтобы село в старый узел.</p>
+            </article>
+            <article>
+              <h3>Новая вещь</h3>
+              <p>Корпус, органайзер, прототип, оснастка. Эскиз превращаю в модель. Готовый STL проверяю на стенку и посадку до запуска, а не после.</p>
+            </article>
+            <article>
+              <h3>Знак</h3>
+              <p>Табличка, шильда, номер, трафарет, имя на вещи. Лазер берёт контур и гравировку там, где фреза уже груба.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="material" id="material" aria-labelledby="mat-title">
+          <div class="sec-head">
+            <p class="idx"><span>04</span> Материал</p>
+            <h2 id="mat-title">Образцы, не прайс.</h2>
+          </div>
+          <p class="lede narrow">Это не складская ведомость. Так выглядит ряд, из которого обычно выбирают: дерево, пластик, тонкий лист. Марку и толщину фиксируем в заявке.</p>
+          <div class="rail" tabindex="0" aria-label="Лента образцов, листается вбок">
+            <figure class="swatch ply-sw" style="--w:168px"><span>фанера</span></figure>
+            <figure class="swatch oak" style="--w:124px"><span>массив</span></figure>
+            <figure class="swatch pla" style="--w:96px"><span>PLA</span></figure>
+            <figure class="swatch petg" style="--w:142px"><span>PETG</span></figure>
+            <figure class="swatch tpu" style="--w:86px"><span>TPU</span></figure>
+            <figure class="swatch acryl" style="--w:176px"><span>акрил</span></figure>
+            <figure class="swatch leather" style="--w:112px"><span>кожа</span></figure>
+            <figure class="swatch metal" style="--w:154px"><span>металл — толщина?</span></figure>
+          </div>
+        </section>
+
+        <section class="hod" id="hod" aria-labelledby="hod-title">
+          <p class="idx"><span>05</span> Ход</p>
+          <h2 id="hod-title">От куска в руках до кромки, которую можно ставить.</h2>
+          <ol class="steps">
+            <li><b>01</b><div><h3>Исходник</h3><p>Файл STL, STEP, DXF, OBJ, 3MF, чертёж, фото с линейкой или сама деталь.</p></div></li>
+            <li><b>02</b><div><h3>Способ</h3><p>Печать, фреза, лазер или сначала скан. Скажу, почему выбран этот станок.</p></div></li>
+            <li><b>03</b><div><h3>Посадка</h3><p>Если деталь встаёт в существующий узел, сначала проба кромки и отверстия. Потом уже партия.</p></div></li>
+            <li><b>04</b><div><h3>Кромка</h3><p>Снимаю облой и подгоняю. Вещь на виду шлифую. Скрытую отдаю как есть.</p></div></li>
+          </ol>
+          <div class="counts">
+            <article><b>01</b><p>Цену называю по файлу или образцу. Прайс без детали был бы выдумкой.</p></article>
+            <article><b>02</b><p>Срок называю, когда ясны материал и посадка. Простую вещь можно успеть в тот же день, если станок свободен.</p></article>
+            <article><b>03</b><p>Крупный металл беру, когда толщина и габарит входят в станок. Пришлите оба числа.</p></article>
+          </div>
+        </section>
+
+        <section class="rekvizity" id="rekvizity" aria-labelledby="rek-title">
+          <div class="sec-head">
+            <p class="idx"><span>06</span> Реквизиты</p>
+            <button type="button" class="text-link" id="print">Печать карточки</button>
+          </div>
+          <h2 id="rek-title">Для договора и безнала.</h2>
+          <p class="lede narrow">Сверено с открытой карточкой ЕГР. Уличный адрес визита называю лично: в реестре его нет.</p>
+          <dl class="card" id="card">
+            <div><dt>Имя</dt><dd>Шилай Николай Юрьевич</dd></div>
+            <div><dt>Статус</dt><dd>ИП, действующий</dd></div>
+            <div><dt>УНП</dt><dd>591979908</dd></div>
+            <div><dt>Регистрация</dt><dd>18 ноября 2025</dd></div>
+            <div><dt>Учёт</dt><dd>Администрация Октябрьского района г. Гродно</dd></div>
+            <div><dt>Инспекция</dt><dd>МНС по Октябрьскому району Гродно</dd></div>
+            <div><dt>ОКЭД</dt><dd>22290 — производство прочих пластмассовых изделий</dd></div>
+            <div><dt>Город</dt><dd>Гродно, Беларусь</dd></div>
+          </dl>
+        </section>
+
+        <section class="zayavka" id="zayavka" aria-labelledby="zay-title">
+          <p class="idx"><span>07</span> Бланк</p>
+          <h2 id="zay-title">Заявка остаётся у вас.</h2>
+          <p class="lede narrow">Бланк собирается в браузере и никуда сам не уходит. Скопируйте текст и передайте его Николаю. В заявке уже будет ваш телефон.</p>
+          <form class="blank" id="blank">
+            <div class="meter" id="meter"><i></i><span id="meter-label">0 из 7</span></div>
+            <div class="fields">
+              <label>Имя
+                <input name="name" autocomplete="name" required maxlength="80">
+              </label>
+              <label>Ваш телефон или Telegram
+                <input name="contact" autocomplete="tel" required maxlength="80" placeholder="+375…">
+              </label>
+              <label>Что сделать
+                <select name="job" required>
+                  <option value="">выберите</option>
+                  <option>Скан</option>
+                  <option>3D-печать</option>
+                  <option>Фрезер ЧПУ</option>
+                  <option>Лазерный рез</option>
+                  <option>Гравировка</option>
+                  <option>Несколько операций</option>
+                  <option>Пока не знаю — подскажите</option>
+                </select>
+              </label>
+              <label>Что есть на руках
+                <select name="source" required>
+                  <option value="">выберите</option>
+                  <option>Файл STL / STEP / DXF</option>
+                  <option>Живой образец</option>
+                  <option>Фото с линейкой</option>
+                  <option>Эскиз от руки</option>
+                  <option>Только идея</option>
+                </select>
+              </label>
+              <label>Материал и толщина
+                <input name="material" maxlength="120" placeholder="фанера 6 мм, PETG…">
+              </label>
+              <label>Габарит
+                <input name="size" maxlength="80" placeholder="мм">
+              </label>
+              <label class="full">Куда встанет и какая нагрузка
+                <textarea name="note" maxlength="600" placeholder="улица, вода, удар, вид, посадка в узел"></textarea>
+              </label>
+            </div>
+            <div class="actions">
+              <button class="go" type="submit">Скопировать заявку</button>
+              <button class="ghost" type="button" id="download">Скачать .txt</button>
+              <p class="status" id="status" role="status"></p>
+            </div>
+            <div class="send" id="send" hidden></div>
+          </form>
+        </section>
+      </main>
+
+      <footer class="foot">
+        <p>ИП Шилай Николай Юрьевич · УНП 591979908 · Гродно · с 18 ноября 2025</p>
+        <p>Скан, 3D-печать, фрезер ЧПУ, лазер, гравировка.</p>
+      </footer>
+    </div>
+  </div>
+  <script src="main.js"></script>
+</body>
+</html>
