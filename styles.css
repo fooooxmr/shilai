@@ -81,7 +81,7 @@ h1 {
 .viewport {
   position: relative;
   margin-top: 8px;
-  height: clamp(320px, 54vh, 560px);
+  height: clamp(300px, 46vh, 480px);
   background:
     radial-gradient(ellipse at 50% 92%, rgba(255, 90, 31, 0.28), transparent 46%),
     var(--chamber);
@@ -89,11 +89,24 @@ h1 {
   border-bottom: 1px solid #2a3038;
   overflow: hidden;
 }
-.viewport svg { width: 100%; height: 100%; display: block; }
-.dro {
+.viewport svg { width: 100%; height: 100%; display: block; touch-action: none; cursor: crosshair; outline: none; }
+#stage:focus-visible { outline: 2px solid var(--hot); outline-offset: -6px; }
+.viewport::after {
+  content: "";
   position: absolute;
-  left: 14px;
-  bottom: 12px;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2px;
+  background: var(--hot);
+  transform: scaleX(0);
+  transform-origin: left;
+  pointer-events: none;
+}
+.machine.is-running .viewport::after { animation: kerf 2.1s ease-out; }
+@keyframes kerf { to { transform: scaleX(1); } }
+.dro, .xy {
+  position: absolute;
   margin: 0;
   font-family: var(--display);
   font-weight: 500;
@@ -101,7 +114,81 @@ h1 {
   text-transform: uppercase;
   font-size: 1.05rem;
   color: var(--plastic);
+  pointer-events: none;
 }
+.dro { left: 14px; bottom: 12px; max-width: 70%; }
+.xy { right: 14px; top: 12px; font-variant-numeric: tabular-nums; }
+.viewport { user-select: none; }
+.console {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 14px 22px;
+  margin-top: 14px;
+}
+.console label {
+  display: grid;
+  gap: 6px;
+  color: var(--dim);
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.kerf { flex: 1 1 240px; }
+.mark { flex: 0 1 190px; }
+#scrub {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  accent-color: var(--hot);
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+#engrave {
+  width: 100%;
+  border: 0;
+  border-bottom: 2px solid var(--hot);
+  background: transparent;
+  color: var(--plastic);
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 1.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0 0 2px;
+  border-radius: 0;
+}
+#engrave::placeholder { color: rgba(243, 239, 230, 0.35); text-transform: none; font-weight: 500; }
+#run {
+  background: var(--hot);
+  color: #fff;
+  border: 0;
+  border-radius: 999px;
+  min-width: 92px;
+  height: 56px;
+  padding: 0 18px;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 1.45rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+#run:hover { background: #ff7a45; }
+#run:active { transform: translateY(1px); }
+.texty {
+  background: none;
+  border: 0;
+  border-bottom: 1px solid #66707c;
+  color: var(--dim);
+  padding: 0 0 2px;
+  margin-bottom: 8px;
+  font: inherit;
+  cursor: pointer;
+}
+.texty:hover { color: var(--ink); }
+.hint { margin: 12px 0 0; color: var(--dim); max-width: 46rem; }
 
 .keys {
   display: grid;
@@ -118,6 +205,7 @@ h1 {
   cursor: pointer;
 }
 .keys button[aria-selected="true"] { background: #1a140f; box-shadow: inset 0 3px 0 var(--hot); }
+.keys button:active { transform: translateY(1px); }
 .keys i {
   display: block;
   width: 8px;
@@ -163,8 +251,14 @@ h1 {
   border-top: 1px solid rgba(22, 19, 15, 0.35);
   padding: 22px 0 26px;
 }
-.band h2 {
+.band .op-link {
   margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
   font-family: var(--display);
   font-weight: 800;
   font-size: clamp(4.2rem, 9vw, 7.5rem);
@@ -172,6 +266,8 @@ h1 {
   letter-spacing: -0.02em;
   text-transform: uppercase;
 }
+.band .op-link[aria-current="true"] { color: var(--hot); }
+.band .op-link:hover { color: var(--hot); }
 .band p { margin: 0 0 8px; max-width: 42rem; font-size: 1.12rem; }
 
 .situations { display: grid; gap: 14px; padding: 8px 0 28px; }
@@ -274,6 +370,8 @@ input::placeholder, textarea::placeholder { color: rgba(22, 19, 15, 0.38); }
   .line { white-space: normal; margin-top: 6px; }
   .viewport { height: 280px; }
   .keys { grid-template-columns: 1fr 1fr; }
+  .console { gap: 12px 14px; }
+  #run { height: 48px; }
   .band, .fields, .card div { grid-template-columns: 1fr; }
   .wrap { width: min(1120px, calc(100% - 28px)); }
   .foot p { width: min(1120px, calc(100% - 28px)); }
@@ -282,6 +380,7 @@ input::placeholder, textarea::placeholder { color: rgba(22, 19, 15, 0.38); }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .machine.is-running .viewport::after { animation: none; transform: none; }
 }
 
 @media print {

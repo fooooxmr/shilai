@@ -48,11 +48,12 @@
         <p class="line">скан · печать · фреза · лазер</p>
       </div>
       <div class="viewport">
-        <svg id="stage" viewBox="110 48 680 420" role="img" aria-labelledby="stage-title">
+        <svg id="stage" viewBox="110 48 680 420" tabindex="0" role="application" aria-labelledby="stage-title" aria-describedby="hint">
           <title id="stage-title">Печать кронштейна</title>
           <g id="draw"></g>
         </svg>
         <p class="dro" id="dro" aria-live="polite">печать</p>
+        <p class="xy" id="xy" aria-hidden="true">X — &nbsp; Y —</p>
       </div>
       <div class="keys" role="tablist" aria-label="Станок">
         <button type="button" role="tab" id="tab-scan" data-op="scan" aria-selected="false" aria-controls="stage">
@@ -68,6 +69,17 @@
           <i></i><strong>Лазер</strong><em>рез и гравюра</em>
         </button>
       </div>
+      <div class="console">
+        <label class="kerf">Ход операции
+          <input id="scrub" type="range" min="0" max="1000" value="0" aria-label="Ход операции">
+        </label>
+        <label class="mark">Гравюра
+          <input id="engrave" maxlength="16" placeholder="слово" autocomplete="off" spellcheck="false" enterkeyhint="done">
+        </label>
+        <button type="button" id="run">Пуск</button>
+        <button type="button" id="wipe" class="texty">Стереть след</button>
+      </div>
+      <p class="hint" id="hint"></p>
       <p class="blurb" id="blurb"></p>
     </section>
 
@@ -75,19 +87,19 @@
       <div class="wrap">
         <p class="lead">Николай Шилай делает деталь, которой нет на полке. Один человек, Гродно: от сломанного образца до кромки, которую можно ставить.</p>
         <article class="band">
-          <h2>Скан</h2>
+          <button type="button" class="op-link" data-op="scan">Скан</button>
           <p>Образец есть, чертежа нет. Снимаю форму и отдаю модель, с которой можно печатать или фрезеровать, а не угадывать штангенциркулем.</p>
         </article>
         <article class="band">
-          <h2>Печать</h2>
+          <button type="button" class="op-link" data-op="print">Печать</button>
           <p>Пластик ложится слоями. Клипса, корпус, шестерня, прототип, фигурка. Жёсткий, гибкий или уличный — под задачу. Если деталь на виду, кромку довожу.</p>
         </article>
         <article class="band">
-          <h2>Фреза</h2>
+          <button type="button" class="op-link" data-op="mill">Фреза</button>
           <p>ЧПУ снимает стружку там, где слой не держит. Дерево, фанера, пластик: паз, фаска, рельеф, плоский раскрой.</p>
         </article>
         <article class="band">
-          <h2>Лазер</h2>
+          <button type="button" class="op-link" data-op="laser">Лазер</button>
           <p>Тонкий рез и гравировка. Табличка, шильда, трафарет, имя на вещи. Линия тоньше фрезы. Толстый металл — только если толщина и габарит входят в станок.</p>
         </article>
 
